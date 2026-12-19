@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Segmentation Project</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.6}
+header{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:48px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:2rem}header p{margin:0;opacity:.9}
+main{max-width:1050px;margin:auto;padding:24px 16px}section{background:#fff;border-radius:12px;padding:24px;margin-bottom:22px;box-shadow:0 1px 4px #0001}
+h2{margin-top:0;color:#1e40af}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#f8fafc;border-radius:10px;padding:16px}.card h3{margin:0 0 6px}.big{font-size:1.8rem;font-weight:700}.big span{font-size:.8rem;font-weight:400;color:#475569}
+.card ul{padding-left:18px;margin:8px 0}.act{font-size:.9rem;background:#e2e8f0;border-radius:8px;padding:8px;margin:8px 0 0}
+img{max-width:100%;border-radius:8px;border:1px solid #e2e8f0}table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#1e40af;color:#fff}
+.steps li{margin-bottom:6px}a.btn{display:inline-block;background:#1e40af;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:4px 6px 4px 0}
+.tags span{background:#dbeafe;color:#1e40af;border-radius:999px;padding:3px 12px;margin-right:6px;font-size:.85rem}footer{text-align:center;color:#64748b;padding:20px;font-size:.85rem}
+</style></head><body>
+<header><h1>Customer Segmentation Project</h1><p>Segmenting 1,500 customers by behaviour and demographics using K-Means clustering</p></header>
+<main>
+<section><h2>Overview</h2><p>Grouped customers into four actionable segments using purchase behaviour (frequency, order value, recency, discount usage) and demographics (age, income). Each segment gets a suggested marketing action.</p>
+<div class="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>K-Means</span><span>PCA</span><span>matplotlib</span></div></section>
+<section><h2>The four segments</h2><div class="grid"><div class="card" style="border-top:5px solid #16a34a"><h3>VIP / High-value</h3>
+<div class="big">24.2%<span> of customers (363)</span></div>
+<ul><li>Avg age: <b>40</b></li><li>Income: <b>94k</b></li><li>Orders/yr: <b>14.0</b></li>
+<li>Avg order: <b>222</b></li><li>Days since last buy: <b>9</b></li><li>Discount use: <b>30%</b></li></ul>
+<p class="act">Action: Loyalty perks, early access, premium bundles</p></div><div class="card" style="border-top:5px solid #2563eb"><h3>Regular / Steady</h3>
+<div class="big">30.2%<span> of customers (453)</span></div>
+<ul><li>Avg age: <b>36</b></li><li>Income: <b>56k</b></li><li>Orders/yr: <b>5.9</b></li>
+<li>Avg order: <b>113</b></li><li>Days since last buy: <b>29</b></li><li>Discount use: <b>40%</b></li></ul>
+<p class="act">Action: Cross-sell, subscription / membership nudges</p></div><div class="card" style="border-top:5px solid #f59e0b"><h3>Deal seekers</h3>
+<div class="big">31.1%<span> of customers (467)</span></div>
+<ul><li>Avg age: <b>24</b></li><li>Income: <b>26k</b></li><li>Orders/yr: <b>7.8</b></li>
+<li>Avg order: <b>63</b></li><li>Days since last buy: <b>25</b></li><li>Discount use: <b>80%</b></li></ul>
+<p class="act">Action: Coupons, flash sales, clearance alerts</p></div><div class="card" style="border-top:5px solid #dc2626"><h3>At-risk / Lapsing</h3>
+<div class="big">14.5%<span> of customers (217)</span></div>
+<ul><li>Avg age: <b>56</b></li><li>Income: <b>62k</b></li><li>Orders/yr: <b>2.1</b></li>
+<li>Avg order: <b>70</b></li><li>Days since last buy: <b>110</b></li><li>Discount use: <b>30%</b></li></ul>
+<p class="act">Action: Win-back emails, personal offers, feedback survey</p></div></div></section>
+<section><h2>Segment map (PCA view)</h2><img src="charts/04_segments_pca.png" alt="PCA segments"></section>
+<section><h2>How segments differ</h2><img src="charts/06_segment_characteristics.png" alt="box plots"><br><br><img src="charts/07_segment_heatmap.png" alt="heatmap"></section>
+<section><h2>Choosing the number of clusters</h2><img src="charts/03_choose_k.png" alt="elbow and silhouette"><p>Silhouette alone favours k=2 (just "big vs small"). I chose k=4 from the elbow and for actionable segments.</p></section>
+<section><h2>Segment summary</h2><table><tr><th>Segment</th><th>Customers</th><th>Share</th><th>Avg total spend</th></tr><tr><td>Deal seekers</td><td>467</td><td>31.1%</td><td>484</td></tr><tr><td>Regular / Steady</td><td>453</td><td>30.2%</td><td>670</td></tr><tr><td>VIP / High-value</td><td>363</td><td>24.2%</td><td>3,097</td></tr><tr><td>At-risk / Lapsing</td><td>217</td><td>14.5%</td><td>151</td></tr></table></section>
+<section><h2>Method</h2><ol class="steps"><li>Generate and clean the data (duplicates, missing income)</li><li>Engineer TotalSpend = frequency x average order value</li><li>Standardise features</li><li>Compare k = 2..9 (elbow and silhouette)</li><li>Fit K-Means with k = 4 and profile each cluster</li><li>Visualise with PCA, box plots and a heatmap</li></ol>
+<p><small>Data is synthetic, generated for this project.</small></p></section>
+<section><h2>Download</h2><a class="btn" href="customer_segmentation.py">Python code</a><a class="btn" href="customers_segmented.csv">Segmented data (CSV)</a><a class="btn" href="segment_profile.csv">Segment profile (CSV)</a></section>
+</main><footer>Customer Segmentation Project</footer></body></html>

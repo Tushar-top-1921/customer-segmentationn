@@ -1,0 +1,5 @@
+Cluster,Age,AnnualIncome_k,PurchaseFrequency,AvgOrderValue,DaysSinceLastPurchase,DiscountUsageRate,TotalSpend,Customers,Share_%,Segment,Suggested_action
+0,23.8,26.4,7.8,62.6,25.3,0.8,484.3,467,31.1,Deal seekers,"Coupons, flash sales, clearance alerts"
+1,35.6,56.4,5.9,112.7,29.3,0.4,669.7,453,30.2,Regular / Steady,"Cross-sell, subscription / membership nudges"
+2,39.8,93.7,14.0,221.7,8.9,0.3,3097.2,363,24.2,VIP / High-value,"Loyalty perks, early access, premium bundles"
+3,55.5,61.5,2.1,69.6,110.1,0.3,150.9,217,14.5,At-risk / Lapsing,"Win-back emails, personal offers, feedback survey"
